@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DESSIN TECHNIQUE — Comprendre, représenter et lire un objet technique</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===================== BARRE LATÉRALE ===================== -->
+  <aside id="sidebar">
+    <div class="logo">
+      <div class="logo-icon">📐</div>
+      <div>
+        <div class="logo-title">DESSIN<br>TECHNIQUE</div>
+        <div class="logo-sub">4<sup>ème</sup> · Technologie</div>
+      </div>
+    </div>
+
+    <nav id="menu">
+      <button class="menu-item" data-page="accueil">🏠 Accueil</button>
+      <div class="menu-group">COURS</div>
+      <button class="menu-item" data-page="ch1"><span class="tick" id="tick-ch1"></span>1 · Les types de dessins</button>
+      <button class="menu-item" data-page="ch2"><span class="tick" id="tick-ch2"></span>2 · Dimensions &amp; échelles</button>
+      <button class="menu-item" data-page="ch3"><span class="tick" id="tick-ch3"></span>3 · Les traits</button>
+      <button class="menu-item" data-page="ch4"><span class="tick" id="tick-ch4"></span>4 · Disposition des vues</button>
+      <button class="menu-item" data-page="ch5"><span class="tick" id="tick-ch5"></span>5 · La cotation</button>
+      <button class="menu-item" data-page="ch6"><span class="tick" id="tick-ch6"></span>6 · Coupes &amp; sections</button>
+      <div class="menu-group">EXERCICES</div>
+      <button class="menu-item" data-page="ex1"><span class="tick" id="tick-ex1"></span>Ex. 1 · Reconnaître</button>
+      <button class="menu-item" data-page="ex2"><span class="tick" id="tick-ex2"></span>Ex. 2 · Lire &amp; compléter</button>
+      <button class="menu-item" data-page="ex3"><span class="tick" id="tick-ex3"></span>Ex. 3 · Drone livreur</button>
+      <button class="menu-item" data-page="ex4"><span class="tick" id="tick-ex4"></span>Ex. 4 · Bibliothèque</button>
+      <div class="menu-group">BILAN</div>
+      <button class="menu-item" data-page="bilan"><span class="tick" id="tick-bilan"></span>🎓 Bilan des compétences</button>
+    </nav>
+
+    <div class="side-progress">
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <div id="progressText">Progression : 0 %</div>
+      <button id="resetBtn" class="btn-small">↺ Recommencer le cours</button>
+    </div>
+  </aside>
+
+  <!-- ===================== ZONE PRINCIPALE ===================== -->
+  <main id="main">
+    <header id="topbar">
+      <button id="prevBtn" class="btn-nav">◀ Précédent</button>
+      <div id="pageTitle">Accueil</div>
+      <button id="nextBtn" class="btn-nav">Suivant ▶</button>
+    </header>
+
+    <div id="content">
+
+    <!-- ================= ACCUEIL ================= -->
+    <section class="page" id="page-accueil">
+      <div class="hero">
+        <h1>DESSIN TECHNIQUE</h1>
+        <h2>Comprendre, représenter et lire un objet technique</h2>
+        <p class="hero-p">Bienvenue ! Ce cours numérique t'apprend à <b>lire et réaliser</b> les dessins utilisés
+        par les techniciens pour fabriquer des objets. Tu vas <b>observer des animations</b>, <b>manipuler avec la souris</b>
+        et réaliser des <b>exercices corrigés automatiquement</b>.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="box def">
+          <h3>🎯 Ce que tu sauras faire à la fin</h3>
+          <ul class="obj-list">
+            <li>Reconnaître les <b>types de dessins</b> : perspective, dessin d'ensemble, éclaté, de définition.</li>
+            <li>Lire les <b>dimensions</b> (longueur, largeur, hauteur, Ø, R) et calculer une <b>échelle</b>.</li>
+            <li>Reconnaître les <b>4 types de traits</b> et savoir à quoi ils servent.</li>
+            <li>Placer correctement les vues avec la <b>disposition européenne</b>.</li>
+            <li>Comprendre les règles de la <b>cotation</b>.</li>
+            <li>Lire une <b>coupe</b> et ses <b>hachures</b>.</li>
+          </ul>
+        </div>
+        <div class="box why">
+          <h3>🖱️ Comment travailler ?</h3>
+          <ol>
+            <li><b>Lis</b> l'explication de chaque chapitre (les encadrés colorés t'aident).</li>
+            <li><b>Observe</b> l'animation (bouton ▶ pour la relancer autant de fois que tu veux).</li>
+            <li><b>Manipule</b> : tourne les pièces, déplace les vues, place les cotes avec la souris.</li>
+            <li><b>Vérifie</b> ta compréhension avec la petite manipulation « Vérifie-toi ».</li>
+            <li><b>Fais les exercices</b> : ils sont corrigés automatiquement, tu peux recommencer.</li>
+          </ol>
+          <div class="legend">
+            <span class="chip c-def">Définition</span>
+            <span class="chip c-why">Pourquoi ? / Explication</span>
+            <span class="chip c-ret">À retenir</span>
+            <span class="chip c-warn">Attention ⚠</span>
+            <span class="chip c-orange">Consigne</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="box consigne">👉 Clique sur <b>« 1 · Les types de dessins »</b> dans le menu de gauche, ou sur le bouton <b>Suivant ▶</b> en haut, pour commencer.</div>
+    </section>
+
+    <!-- ================= CHAPITRE 1 ================= -->
+    <section class="page" id="page-ch1">
+      <h1 class="page-title">Chapitre 1 — Les différents types de dessins techniques</h1>
+      <p>Un objet technique (une pizza 🍕, un drone, une pièce de moteur…) peut être représenté de <b>4 façons différentes</b>,
+      chacune avec un <b>but précis</b>. Dans ce chapitre, tu vas apprendre à les reconnaître et à comprendre quand on utilise chacune.</p>
+
+      <div class="tabbar" id="ch1tabs">
+        <button class="tabbtn active" data-tab="ch1a">A · Perspective</button>
+        <button class="tabbtn" data-tab="ch1b">B · Dessin d'ensemble</button>
+        <button class="tabbtn" data-tab="ch1c">C · Dessin éclaté</button>
+        <button class="tabbtn" data-tab="ch1d">D · Dessin de définition</button>
+        <button class="tabbtn" data-tab="ch1t">✔ Tableau comparatif</button>
+      </div>
+
+      <!-- A : PERSPECTIVE -->
+      <div class="tabpage active" id="tab-ch1a">
+        <div class="grid-2">
+          <div class="anim-panel">
+            <div class="panel-title">🔬 Animation — La pièce tourne en 3D</div>
+            <div class="anim-zone" id="anim-persp"></div>
+            <div class="anim-controls">
+              <button class="btn" id="perspPlay">▶ Lancer / relancer l'animation</button>
+              <button class="btn" id="perspStop">⏸ Arrêter</button>
+            </div>
+            <div class="hint" id="perspHint">🖐️ Tu peux aussi faire tourner la pièce <b>avec ta souris</b> (clic gauche maintenu).</div>
+            <div class="anim-panel" style="margin-top:10px">
+              <div class="panel-title">La perspective cavalière (dessin à plat)</div>
+              <div class="anim-zone" id="anim-cavaliere"></div>
+            </div>
+          </div>
+          <div>
+            <div class="box def">
+              <h3>Qu'est-ce qu'un dessin en perspective ?</h3>
+              <p>Un dessin en perspective représente un objet <b>en trois dimensions</b> (longueur, largeur, hauteur)
+              sur une feuille qui n'en a que <b>deux</b>. L'objet paraît « en volume », comme si tu le regardais
+              en vrai : on voit <b>plusieurs faces en même temps</b>.</p>
+            </div>
+            <div class="box why">
+              <h3>Pourquoi utilise-t-on la perspective ?</h3>
+              <p>Pour <b>montrer rapidement à quoi ressemble l'objet</b>, surtout à quelqu'un qui ne connaît pas la pièce.
+              C'est le dessin qu'on trouve au début d'une notice de montage ou dans un catalogue : il est facile à comprendre,
+              même pour un non-spécialiste.</p>
+            </div>
+            <div class="box warn">
+              <h3>⚠ Attention aux dimensions !</h3>
+              <p>En perspective, les dimensions <b>réelles</b> de l'objet ne sont pas respectées : les faces fuyantes
+              (celles qui s'enfoncent vers le fond) paraissent <b>rétrécies</b>. C'est pour cela qu'on dit :
+              <b>« on ne cote jamais une perspective »</b> — on ne peut pas y mesurer les dimensions exactes.
+              C'est <b>le point n°1 pour reconnaître une perspective cavalière</b> : les faces parallèles au plan du dessin
+              gardent leurs vraies proportions (des rectangles exacts), les faces fuyantes sont rétrécies de moitié
+              et inclinées à <b>45°</b> (fuyante = 0,5 × la vraie longueur).</p>
+            </div>
+            <div class="box retenir">
+              <h3>💡 À retenir</h3>
+              <ul>
+                <li>Perspective = objet vu <b>en volume</b>, plusieurs faces visibles en même temps.</li>
+                <li>Perspective cavalière : fuyantes à <b>45°</b>, réduites de <b>0,5</b>, arêtes parallèles restent parallèles.</li>
+                <li>Les dimensions réelles n'y sont pas exactes → elle sert à <b>comprendre la forme</b>, pas à fabriquer.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="check-zone" id="check-ch1a"></div>
+      </div>
+
+      <!-- B : DESSIN D'ENSEMBLE -->
+      <div class="tabpage" id="tab-ch1b">
+        <div class="grid-2">
+          <div class="anim-panel">
+            <div class="panel-title">🔬 Animation — Le dessin d'ensemble et sa nomenclature</div>
+            <div class="anim-zone" id="anim-ensemble"></div>
+            <div class="anim-controls">
+              <button class="btn" id="ensReplay">▶ Relancer l'animation</button>
+            </div>
+            <div class="hint">🖐️ <b>Clique sur une pièce</b> du dessin : son nom et sa fonction s'affichent ici.
+            Tu peux aussi cliquer sur les lignes de la nomenclature.</div>
+            <div id="ensInfo" class="info-box">👆 Clique sur une pièce…</div>
+          </div>
+          <div>
+            <div class="box def">
+              <h3>Qu'est-ce qu'un dessin d'ensemble ?</h3>
+              <p>Un dessin d'ensemble représente un objet fait de <b>plusieurs pièces assemblées</b> (un mécanisme complet :
+              par exemple un étau, une pince, un dispositif de largage de pizzas…).
+              Il montre <b>comment les pièces sont positionnées les unes par rapport aux autres</b> quand tout est monté.</p>
+            </div>
+            <div class="box why">
+              <h3>À quoi sert-il ?</h3>
+              <p>Il sert à <b>comprendre comment l'objet fonctionne</b> et comment les pièces s'assemblent.
+              Chaque pièce est repérée par un <b>numéro dans une bulle</b> (le « repère »).
+              La liste de toutes les pièces s'appelle la <b>nomenclature</b> : elle donne, pour chaque repère,
+              le <b>nom</b>, le <b>nombre</b> et parfois la <b>matière</b> de la pièce.</p>
+            </div>
+            <div class="box retenir">
+              <h3>💡 À retenir</h3>
+              <ul>
+                <li>Dessin d'ensemble = <b>toutes les pièces montées ensemble</b>.</li>
+                <li>Repères numérotés en bulles ↔ <b>nomenclature</b> (tableau des pièces).</li>
+                <li>Il répond à la question : <b>« comment c'est monté ? »</b></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="check-zone" id="check-ch1b"></div>
+      </div>
+
+      <!-- C : DESSIN ÉCLATÉ -->
+      <div class="tabpage" id="tab-ch1c">
+        <div class="grid-2">
+          <div class="anim-panel">
+            <div class="panel-title">🔬 Animation — Éclater et assembler</div>
+            <div class="anim-zone" id="anim-eclate"></div>
+            <div class="anim-controls">
+              <button class="btn" id="eclBtnAssemble">🔧 Assembler</button>
+              <button class="btn" id="eclBtnExplode">💥 Éclater</button>
+              <button class="btn" id="eclReset">↺ Remettre à zéro</button>
+            </div>
+            <div class="hint">🖐️ <b>Fais glisser une pièce avec la souris</b> le long de l'axe (horizontal) pour la rapprocher
+            ou l'éloigner du support.</div>
+          </div>
+          <div>
+            <div class="box def">
+              <h3>Qu'est-ce qu'un dessin éclaté ?</h3>
+              <p>Un dessin éclaté (ou vue éclatée) montre le même objet monté, mais avec les pièces
+              <b>séparées les unes des autres</b>, déplacées le long de leur <b>axe d'assemblage</b>.
+              On voit ainsi <b>dans quel ordre</b> et <b>dans quelle position</b> chaque pièce doit être montée.</p>
+            </div>
+            <div class="box why">
+              <h3>Pourquoi est-il si utile ?</h3>
+              <p>C'est le dessin des <b>notices de montage</b> (meubles en kit, jeux de construction, notices LEGO®…).
+              Il permet de comprendre <b>l'ordre de montage et de démontage</b> : on voit quelle pièce passe en premier,
+              où vont les rondelles, dans quel sens va la vis… Sans lui, monter un mécanisme devient très difficile !</p>
+            </div>
+            <div class="box warn">
+              <h3>⚠ Ne confonds pas !</h3>
+              <p><b>Dessin d'ensemble</b> = pièces en position <b>montée</b> (elles se touchent).<br>
+              <b>Dessin éclaté</b> = mêmes pièces mais <b>écartées</b> le long de leur axe, pour monter l'ordre d'assemblage.
+              Les deux montent les <b>mêmes pièces</b> : ils se complètent souvent sur la même page de notice.</p>
+            </div>
+          </div>
+        </div>
+        <div class="check-zone" id="check-ch1c"></div>
+      </div>
+
+      <!-- D : DESSIN DE DÉFINITION -->
+      <div class="tabpage" id="tab-ch1d">
+        <div class="grid-2">
+          <div class="anim-panel">
+            <div class="panel-title">🔬 Animation — De la pièce 3D au dessin de définition</div>
+            <div class="anim-zone" id="anim-def"></div>
+            <div class="anim-controls">
+              <button class="btn" id="defReplay">▶ Relancer l'animation</button>
+            </div>
+            <div class="hint">🖐️ Clique sur une <b>cote</b> (un nombre) du dessin : son sens s'explique ici.</div>
+            <div id="defInfo" class="info-box">👆 Clique sur une cote…</div>
+          </div>
+          <div>
+            <div class="box def">
+              <h3>Qu'est-ce qu'un dessin de définition ?</h3>
+              <p>Un dessin de définition représente <b>une seule pièce</b>, en général avec plusieurs <b>vues en 2D</b>
+              (face, dessus, gauche…), et il porte <b>toutes les informations pour fabriquer</b> cette pièce :
+              ses <b>dimensions exactes</b> (les cotes), parfois ses <b>tolérances</b> (les écarts admissibles,
+              par exemple « 20 ± 0,1 ») et d'autres indications techniques (matière, échelle…).</p>
+            </div>
+            <div class="box why">
+              <h3>Différence avec le dessin d'ensemble</h3>
+              <p>Le <b>dessin d'ensemble</b> montre un <b>mécanisme complet</b> pour comprendre le montage.<br>
+              Le <b>dessin de définition</b> montre <b>une seule pièce</b>, dessinée précisément, pour que l'ouvrier
+              puisse la <b>fabriquer</b> au millimètre près. Chaque vue montre la pièce <b>sous un angle différent</b>,
+              et l'ensemble des vues décrit toute la pièce.</p>
+            </div>
+            <div class="box retenir">
+              <h3>💡 À retenir</h3>
+              <ul>
+                <li>Dessin de définition = <b>1 pièce</b> + <b>plusieurs vues</b> + <b>cotes exactes</b>.</li>
+                <li>C'est le dessin qui va <b>à l'atelier</b> pour fabriquer la pièce.</li>
+                <li>Il utilise la disposition européenne des vues (chapitre 4) et la cotation (chapitre 5).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="check-zone" id="check-ch1d"></div>
+      </div>
+
+      <!-- TABLEAU COMPARATIF -->
+      <div class="tabpage" id="tab-ch1t">
+        <h3>Tableau comparatif des 4 types de dessins</h3>
+        <table class="ttable">
+          <tr><th></th><th>🎭 Perspective</th><th>🧩 Dessin d'ensemble</th><th>💥 Dessin éclaté</th><th>📄 Dessin de définition</th></tr>
+          <tr><th>Qu'est-ce qu'on voit ?</th><td>La forme en <b>volume</b>, plusieurs faces</td><td><b>Toutes les pièces montées</b></td><td>Les pièces <b>écartées</b> selon leur axe</td><td><b>Une seule pièce</b>, en plusieurs vues 2D</td></tr>
+          <tr><th>Combien de pièces ?</th><td>1 objet (ou plus)</td><td>Plusieurs, assemblées</td><td>Plusieurs, séparées</td><td>Une seule</td></tr>
+          <tr><th>Dimensions exactes ?</th><td><b class="bad">Non</b> (déformées)</td><td><b class="bad">Non</b> (souvent sans cotes)</td><td><b class="bad">Non</b></td><td><b class="good">Oui</b> : cotes complètes</td></tr>
+          <tr><th>Repères / nomenclature ?</th><td>Non</td><td><b class="good">Oui</b> : bulles + nomenclature</td><td>Souvent oui</td><td>Cotes à la place</td></tr>
+          <tr><th>Sert à…</th><td>Comprendre la <b>forme</b> globale</td><td>Comprendre le <b>montage</b> et le fonctionnement</td><td>Connaître <b>l'ordre de montage</b> (notices)</td><td><b>Fabriquer</b> la pièce à l'atelier</td></tr>
+        </table>
+        <div class="box retenir" style="margin-top:14px">
+          <h3>💡 Moyen mnémotechnique</h3>
+          <p><b>P</b>erspective → « Photo » de l'objet · <b>E</b>nsemble → monté « Ensemble » ·
+          <b>É</b>claté → « Éclaté » = pièces écartées · <b>D</b>éfinition → « Définit » précisément UNE pièce pour la fabriquer.</p>
+        </div>
+      </div>
+
+      <div class="check-zone" id="check-ch1"></div>
+    </section>
+
+    <!-- ================= CHAPITRE 2 ================= -->
+    <section class="page" id="page-ch2">
+      <h1 class="page-title">Chapitre 2 — Les dimensions et les échelles</h1>
+
+      <div class="tabbar" id="ch2tabs">
+        <button class="tabbtn active" data-tab="ch2a">A · Les dimensions</button>
+        <button class="tabbtn" data-tab="ch2b">B · Les échelles</button>
+        <button class="tabbtn" data-tab="ch2c">🔬 Simulateur d'échelle</button>
+      </div>
+
+      <div class="tabpage active" id="tab-ch2a">
+        <div class="grid-2">
+          <div class="anim-panel">
+            <div class="panel-title">🖱️ Manipulation — Clique sur chaque dimension</div>
+            <div class="anim-zone" id="anim-dims"></div>
+            <div id="dimsInfo" class="info-box">👆 Clique sur une cote colorée pour découvrir sa signification.</div>
+          </div>
+          <div>
+            <div class="box def">
+              <h3>Les dimensions d'une pièce</h3>
+              <p>Pour décrire une pièce, on utilise des dimensions précises, mesurées en <b>millimètres (mm)</b>
+              en dessin technique :</p>
+              <ul>
+                <li><b>Longueur</b> : la plus grande dimension d'une face (ici 80 mm).</li>
+                <li><b>Largeur</b> : la dimension de la face dans l'autre sens (ici 50 mm).</li>
+                <li><b>Hauteur</b> : la dimension verticale, du bas vers le haut (ici 60 mm).</li>
+                <li><b>Épaisseur</b> : la dimension fine d'une plaque (ici 10 mm).</li>
+                <li><b>Diamètre Ø</b> : la dimension d'un trou ou d'un cylindre, d'un bord à l'autre en passant par le centre (ici Ø 12).</li>
+                <li><b>Rayon R</b> : la distance du centre au bord d'un arc (la moitié du diamètre), ici R 5.</li>
+              </ul>
+            </div>
+            <div class="box why">
+              <h3>Pourquoi ces mots précis ?</h3>
+              <p>Un technicien à l'autre bout du monde doit comprendre le dessin <b>exactement de la même façon</b>.
+              Si on écrit juste « trou de 12 », on ne sait pas si c'est le diamètre ou le rayon !
+              Avec <b>Ø 12</b>, il n'y a <b>aucune ambiguïté</b> : le trou mesure 12 mm de large.</p>
+            </div>
+            <div class="box warn">
+              <h3>⚠ Attention !</h3>
+              <p>Le diamètre, c'est <b>le double du rayon</b> : un trou de Ø 12 a un rayon de R 6.
+              Ne confonds pas non plus <b>épaisseur</b> (fine, pour une plaque) et <b>hauteur</b> (verticale, pour la pièce entière).</p>
+            </div>
+          </div>
+        </div>
+        <div class="check-zone" id="check-ch2a"></div>
+      </div>
+
+      <div class="tabpage" id="tab-ch2b">
+        <div class="grid-2">
+          <div class="anim-panel">
+            <div class="panel-title">🔬 Animation — Le même objet aux différentes échelles</div>
+            <div class="anim-zone" id="anim-echelles"></div>
+          </div>
+          <div>
+            <div class="box def">
+              <h3>Qu'est-ce qu'une échelle ?</h3>
+              <p>Une échelle indique le rapport entre la <b>dimension dessinée</b> et la <b>dimension réelle</b>.
+              Elle s'écrit <b>a:b</b> :</p>
+              <ul>
+                <li><b>Échelle réelle 1:1</b> → le dessin mesure la même chose que l'objet (1 mm dessiné = 1 mm réel).</li>
+                <li><b>Réduction 1:2, 1:5, 1:10</b> → le dessin est <b>plus petit</b> que l'objet.
+                Exemple : à 1:2, un objet de 100 mm est dessiné <b>50 mm</b>.</li>
+                <li><b>Agrandissement 2:1, 5:1, 10:1</b> → le dessin est <b>plus grand</b> que l'objet.
+                Exemple : à 5:1, une pièce de 4 mm est dessinée <b>20 mm</b>.</li>
+              </ul>
+            </div>
+            <div class="box why">
+              <h3>Pourquoi changer d'échelle ?</h3>
+              <p>Une <b>maison</b> ne tient pas sur une feuille A4 → on <b>réduit</b> (1:50).
+              Une <b>petite montre</b> ou un <b>ressort</b> serait invisible à l'échelle réelle → on <b>agrandit</b> (10:1).
+              L'échelle sert à obtenir un dessin <b>lisible</b> qui tient sur la feuille.
+              L'échelle est toujours <b>écrite dans le cartouche</b> (le cadre en bas du dessin).</p>
+            </div>
+            <div class="box retenir">
+              <h3>💡 Comment calculer ?</h3>
+              <p><b>Dimension dessinée = dimension réelle × numérateur ÷ dénominateur</b></p>
+              <p>Exemples : 100 mm à 1:2 → 100 × 1 ÷ 2 = <b>50 mm</b> · 5 mm à 5:1 → 5 × 5 ÷ 1 = <b>25 mm</b> ·
+              60 mm à 1:10 → 60 ÷ 10 = <b>6 mm</b>.</p>
+            </div>
+            <div class="box warn">
+              <h3>⚠ Attention !</h3>
+              <p>Dans <b>1:2</b>, le <b>1</b> est toujours du côté du <b>dessin</b> et le <b>2</b> du côté du <b>réel</b> :
+              « 1 dessiné = 2 réels ». Plus le <b>2ᵉ nombre est grand</b>, plus le dessin est <b>petit</b>.</p>
+            </div>
+          </div>
+        </div>
+        <div class="check-zone" id="check-ch2b"></div>
+      </div>
+
+      <div class="tabpage" id="tab-ch2c">
+        <div class="anim-panel">
+          <div class="panel-title">🧪 Simulateur — Choisis une échelle et une dimension réelle</div>
+          <div class="anim-zone" id="sim-echelle"></div>
+        </div>
+        <div class="box why" style="margin-top:14px">
+          <h3>Dimension réelle ≠ dimension représentée</h3>
+          <p>La <b>dimension réelle</b>, c'est celle que l'objet mesure vraiment avec une règle (par ex. 100 mm).
+          La <b>dimension représentée</b> (ou dimension dessinée), c'est celle que tu mesures <b>sur la feuille</b>.
+          Elles sont différentes dès que l'échelle n'est pas 1:1. Dans un vrai dessin, la cote écrite est
+          <b>toujours la dimension réelle</b> (100), jamais la dimension dessinée — l'échelle du cartouche
+          explique la différence.</p>
+        </div>
+      </div>
+
+      <div class="check-zone" id="check-ch2"></div>
+    </section>
+
+    <!-- ================= CHAPITRE 3 ================= -->
+    <section class="page" id="page-ch3">
+      <h1 class="page-title">Chapitre 3 — Les types de traits et les conventions</h1>
+      <p>En dessin technique, <b>chaque trait a un sens</b>. Il n'y a pas de trait décoratif : si un trait est épais,
+      fin, interrompu ou mixte, c'est qu'il <b>montre quelque chose de précis</b>. Voici les 4 traits essentiels.</p>
+
+      <div class="trait-grid">
+        <div class="trait-card" id="trait-fort">
+          <div class="trait-sample" id="sample-fort"></div>
+          <h3>Trait continu <span class="tag t-fort">FORT</span></h3>
+          <p><b>Le trait le plus épais</b> du dessin. Il dessine les <b>contours</b> et les <b>arêtes visibles</b> de la pièce :
+          tout ce que tu verrais en regardant directement la pièce.</p>
+        </div>
+        <div class="trait-card" id="trait-fin">
+          <div class="trait-sample" id="sample-fin"></div>
+          <h3>Trait continu <span class="tag t-fin">FIN</span></h3>
+          <p>Un trait <b>léger</b>. Il sert pour les <b>lignes de cote</b>, les <b>lignes d'attache</b> (qui relient la cote
+          à la pièce) et les <b>hachures</b>. Il ne dessine jamais la pièce elle-même.</p>
+        </div>
+        <div class="trait-card" id="trait-cache">
+          <div class="trait-sample" id="sample-cache"></div>
+          <h3>Trait interrompu <span class="tag t-cache">FIN</span></h3>
+          <p>Les petits tirets. Ils représentent les <b>arêtes et contours cachés</b> : ce qui existe bien,
+          mais qui est <b>dissimulé</b> derrière de la matière (par exemple un trou que l'on ne voit pas).</p>
+        </div>
+        <div class="trait-card" id="trait-mixte">
+          <div class="trait-sample" id="sample-mixte"></div>
+          <h3>Trait mixte <span class="tag t-mixte">FIN</span></h3>
+          <p>« Tiret – point – tiret ». Il représente les <b>axes</b> et les <b>lignes de symétrie</b> :
+          le milieu d'un trou, d'un cylindre, de la pièce. Un trou rond a toujours son axe mixte qui le traverse.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px">
+        <div class="anim-panel">
+          <div class="panel-title">🔬 Animation — De la 3D à la représentation technique 2D</div>
+          <div class="anim-zone" id="anim-traits3d"></div>
+          <div class="anim-controls">
+            <button class="btn" id="traitsReplay">▶ Relancer l'animation</button>
+          </div>
+          <div class="hint">Regarde comment la pièce en volume devient un dessin technique avec ses 4 types de traits.</div>
+        </div>
+        <div class="anim-panel">
+          <div class="panel-title">🖱️ Manipulation — Clique sur chaque ligne numérotée</div>
+          <div class="anim-zone" id="anim-traits-clic"></div>
+          <div id="traitsInfo" class="info-box">👆 Clique sur une ligne du dessin pour savoir de quel trait il s'agit.</div>
+        </div>
+      </div>
+
+      <div class="box retenir" style="margin-top:16px">
+        <h3>💡 À retenir</h3>
+        <ul>
+          <li><b>Continu fort</b> → ce que l'on voit (contours, arêtes visibles).</li>
+          <li><b>Continu fin</b> → les informations ajoutées (cotes, lignes d'attache, hachures).</li>
+          <li><b>Interrompu fin</b> → ce qui est caché (arêtes invisibles).</li>
+          <li><b>Mixte fin</b> → les axes et la symétrie.</li>
+        </ul>
+      </div>
+      <div class="check-zone" id="check-ch3"></div>
+    </section>
+
+    <!-- ================= CHAPITRE 4 ================= -->
+    <section class="page" id="page-ch4">
+      <h1 class="page-title">Chapitre 4 — La disposition européenne des vues</h1>
+
+      <div class="grid-2">
+        <div>
+          <div class="box def">
+            <h3>Qu'est-ce que la projection européenne ?</h3>
+            <p>Une seule vue ne suffit jamais pour décrire une pièce : un trou caché derrière une paroi est invisible !
+            On dessine donc la pièce sous <b>plusieurs angles</b> (face, dessus, gauche…), en <b>projection orthogonale</b> :
+            l'observateur regarde <b>bien perpendiculairement</b> à la face, et ce qu'il voit est projeté <b>à plat</b>, sans perspective.</p>
+            <p>En <b>projection européenne</b> (dite « premier dièdre »), les plans de projection sont derrière l'objet
+            (par rapport à l'observateur), puis ils sont <b>rabattus</b> (repliés) pour devenir la feuille de dessin.</p>
+          </div>
+          <div class="box retenir">
+            <h3>💡 LA règle fondamentale</h3>
+            <ul>
+              <li>La <b>vue de dessus</b> se place <b>SOUS</b> la vue de face.</li>
+              <li>La <b>vue de dessous</b> se place <b>AU-DESSUS</b> de la vue de face.</li>
+              <li>La <b>vue de gauche</b> se place <b>À DROITE</b> de la vue de face.</li>
+              <li>La <b>vue de droite</b> se place <b>À GAUCHE</b> de la vue de face.</li>
+              <li>La <b>vue de derrière</b> se place tout à fait à droite, à côté de la vue de gauche.</li>
+            </ul>
+            <p><b>Astuce :</b> c'est l'inverse de ce qu'on croit ! La vue qui regarde par la <b>gauche</b> se dessine
+            à <b>droite</b>, et vice-versa. On dit aussi : « la vue se place du côté <b>opposé</b> d'où on l'observe ».</p>
+          </div>
+          <div class="box warn">
+            <h3>⚠ Attention !</h3>
+            <p>En <b>projection américaine</b> (3ᵉ dièdre, utilisée surtout aux USA), les vues sont placées à l'inverse :
+            la vue de dessus se met au-dessus. En France et en Europe, on utilise <b>toujours</b> la disposition européenne.</p>
+          </div>
+        </div>
+        <div class="anim-panel">
+          <div class="panel-title">🔬 Animation — Comment les vues se rabattent sur la feuille</div>
+          <div class="anim-zone" id="anim-projection"></div>
+          <div class="anim-controls">
+            <button class="btn" id="projPrev">◀ Étape</button>
+            <button class="btn btn-primary" id="projNext">Étape ▶</button>
+            <button class="btn" id="projAuto">▶ Défiler seul</button>
+            <button class="btn" id="projReplay">↺ Rejouer</button>
+          </div>
+          <div class="info-box" id="projCaption">Clique sur « Étape ▶ » pour commencer.</div>
+        </div>
+      </div>
+
+      <div class="anim-panel" style="margin-top:16px">
+        <div class="panel-title">🖱️ Manipulation — Place les vues dans les bonnes cases (disposition européenne)</div>
+        <p class="consigne-mini">Fais glisser chaque vignette dans la case qui respecte la disposition européenne. Correction immédiate !</p>
+        <div class="anim-zone" id="manip-vues"></div>
+        <div class="anim-controls">
+          <button class="btn" id="vuesReplay">↺ Recommencer</button>
+        </div>
+        <div id="vuesFeedback" class="info-box"></div>
+      </div>
+
+      <div class="check-zone" id="check-ch4"></div>
+    </section>
+
+    <!-- ================= CHAPITRE 5 ================= -->
+    <section class="page" id="page-ch5">
+      <h1 class="page-title">Chapitre 5 — La cotation</h1>
+
+      <div class="grid-2">
+        <div>
+          <div class="box def">
+            <h3>Qu'est-ce que la cotation ?</h3>
+            <p>Coter un dessin, c'est y <b>écrire toutes les dimensions nécessaires</b> pour fabriquer la pièce,
+            en respectant des règles précises. Chaque cote est composée de :</p>
+            <ul>
+              <li>les <b>lignes d'attache</b> (traits fins) qui partent des bords de la pièce ;</li>
+              <li>la <b>ligne de cote</b> (trait fin), parallèle au bord mesuré ;</li>
+              <li>les <b>flèches</b> aux deux extrémités ;</li>
+              <li>la <b>valeur numérique</b> (en mm, écrite au-dessus de la ligne de cote) ;</li>
+              <li>le symbole <b>Ø</b> pour un diamètre de trou ou de cylindre, <b>R</b> pour un rayon.</li>
+            </ul>
+          </div>
+          <div class="box retenir">
+            <h3>💡 Les règles d'or de la cotation</h3>
+            <ul>
+              <li>Indiquer <b>toutes les dimensions nécessaires</b>… mais <b>une seule fois</b> : pas de cote redondante (répétée).</li>
+              <li>Ne <b>jamais coter une arête cachée</b> (trait interrompu) : les cotes se mettent sur les formes réellement visibles.</li>
+              <li>Placer les valeurs <b>lisiblement</b> : au milieu, au-dessus de la ligne de cote, jamais à cheval sur la pièce.</li>
+              <li>Utiliser les <b>conventions</b> : Ø pour les trous, R pour les arrondis, valeurs en mm sans unité écrite.</li>
+            </ul>
+          </div>
+          <div class="box warn">
+            <h3>⚠ Les erreurs à éviter</h3>
+            <ul>
+              <li>Écrire la même cote <b>2 fois</b> → risque d'erreur de fabrication.</li>
+              <li>Oublier une cote → l'ouvrier ne peut pas fabriquer la pièce.</li>
+              <li>Écrire la dimension <b>dessinée</b> au lieu de la dimension <b>réelle</b> (cf. chapitre 2).</li>
+              <li>Mettre le texte <b>trop petit, tordu ou dans le vide</b>.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="anim-panel">
+          <div class="panel-title">🔬 Animation — La cotation se construit étape par étape</div>
+          <div class="anim-zone" id="anim-cotation"></div>
+          <div class="anim-controls">
+            <button class="btn" id="cotReplay">▶ Relancer l'animation</button>
+          </div>
+          <div class="info-box" id="cotCaption"></div>
+        </div>
+      </div>
+
+      <div class="anim-panel" style="margin-top:16px">
+        <div class="panel-title">⚖️ Compare — Cotation correcte / incorrecte (clique sur les ✗ rouges)</div>
+        <div class="anim-zone" id="anim-cot-compare"></div>
+        <div id="cotCompareInfo" class="info-box">👆 Clique sur les points rouges du dessin de droite pour comprendre chaque erreur.</div>
+      </div>
+
+      <div class="anim-panel" style="margin-top:16px">
+        <div class="panel-title">🖱️ Manipulation — Replace les cotes au bon endroit</div>
+        <p class="consigne-mini">Les 3 cotes ont été déplacées ! Fais glisser chaque groupe (lignes + flèches + valeur)
+        pour le remettre à la bonne place sur le dessin, puis valide.</p>
+        <div class="anim-zone" id="manip-cotes"></div>
+        <div class="anim-controls">
+          <button class="btn btn-primary" id="cotesValidate">✔ Vérifier ma réponse</button>
+          <button class="btn" id="cotesReplay">↺ Recommencer</button>
+        </div>
+        <div id="cotesFeedback" class="info-box"></div>
+      </div>
+
+      <div class="check-zone" id="check-ch5"></div>
+    </section>
+
+    <!-- ================= CHAPITRE 6 ================= -->
+    <section class="page" id="page-ch6">
+      <h1 class="page-title">Chapitre 6 — Les coupes et les sections</h1>
+
+      <div class="grid-2">
+        <div>
+          <div class="box def">
+            <h3>Pourquoi fait-on une coupe ?</h3>
+            <p>Un dessin en vues normales ne montre pas l'<b>intérieur</b> d'une pièce creuse : l'intérieur serait
+            en trait interrompu partout, et le dessin devient illisible. Alors on <b>« coupe » imaginairement la pièce</b>
+            avec un <b>plan de coupe</b>, on <b>enlève la partie située devant le plan</b>, et on regarde ce qu'il reste :
+            on voit l'intérieur !</p>
+          </div>
+          <div class="box def">
+            <h3>Le vocabulaire de la coupe</h3>
+            <ul>
+              <li>Le <b>plan de coupe</b> : le plan imaginaire qui tranche la pièce (repéré A-A, B-B…).</li>
+              <li>La <b>direction d'observation</b> : les flèches du repère de coupe montrent d'où on regarde.</li>
+              <li>Les <b>hachures</b> : petites lignes parallèles obliques (à 45°) sur la <b>matière coupée</b>.
+              Pas de hachures = pas de matière (trou, vide).</li>
+              <li>La partie <b>derrière le plan</b> reste dessinée en traits continus : elle est visible après la coupe.</li>
+            </ul>
+          </div>
+          <div class="box retenir">
+            <h3>💡 Coupe ou section ?</h3>
+            <p><b>La coupe</b> montre <b>tout ce qui reste visible derrière le plan</b> : la matière coupée (hachurée)
+            <b>ET</b> ce qu'on voit derrière (arêtes continues).<br>
+            <b>La section</b> montre <b>uniquement la surface coupée</b> (les hachures), sans rien derrière.<br>
+            👉 On utilise presque toujours la <b>coupe</b>, plus complète.</p>
+          </div>
+        </div>
+        <div class="anim-panel">
+          <div class="panel-title">🔬 Animation — Le plan de coupe traverse la pièce</div>
+          <div class="anim-zone" id="anim-coupe"></div>
+          <div class="anim-controls">
+            <button class="btn" id="coupePlay">▶ Relancer l'animation</button>
+            <button class="btn" id="coupeSectionBtn">🔄 Voir : coupe ↔ section</button>
+          </div>
+          <div class="hint">🖐️ Fais glisser le curseur pour déplacer le plan de coupe dans la pièce creuse (un boîtier).</div>
+          <div class="info-box" id="coupeCaption"></div>
+        </div>
+      </div>
+
+      <div class="anim-panel" style="margin-top:16px">
+        <div class="panel-title">⚖️ Compare — Coupe complète / section seule</div>
+        <div class="anim-zone" id="anim-coupe-section"></div>
+      </div>
+
+      <div class="check-zone" id="check-ch6"></div>
+    </section>
+
+    <!-- ================= EXERCICE 1 ================= -->
+    <section class="page" id="page-ex1">
+      <h1 class="page-title">Exercice 1 — Reconnaître et représenter un objet</h1>
+      <div class="box consigne">Objectif : vérifier que tu sais <b>reconnaître les types de dessins</b>,
+      placer les vues selon la <b>disposition européenne</b> et <b>identifier les traits</b>.
+      Toutes les réponses sont corrigées automatiquement. <b>Barème : A 4 points, B 5 points, C 4 points (13 points).</b> Partie A : 1 point par association correcte. Parties B et C : 1 point au premier essai, 0,5 point après correction. Tu peux recommencer pour améliorer ton résultat.</div>
+
+      <div class="ex-part">
+        <h3>Partie A — Associe chaque dessin à son type</h3>
+        <p class="consigne-mini">Fais glisser les étiquettes oranges sous le bon dessin. Puis valide.</p>
+        <div class="anim-zone" id="ex1a"></div>
+        <div class="anim-controls">
+          <button class="btn btn-primary" id="ex1aValidate">✔ Valider</button>
+          <button class="btn" id="ex1aReplay">↺ Recommencer</button>
+        </div>
+        <div id="ex1aFeedback" class="info-box"></div>
+      </div>
+
+      <div class="ex-part">
+        <h3>Partie B — Place les 6 vues (disposition européenne)</h3>
+        <p class="consigne-mini">La vue de face est déjà placée. Fais glisser les cinq autres vues dans les emplacements pointillés. Chaque position est vérifiée immédiatement : 1 point au premier essai, 0,5 point après une erreur ; tu peux recommencer pour progresser.</p>
+        <div class="anim-zone" id="ex1b"></div>
+        <div class="anim-controls">
+          <button class="btn" id="ex1bReplay">↺ Recommencer</button>
+        </div>
+        <div id="ex1bFeedback" class="info-box"></div>
+      </div>
+
+      <div class="ex-part">
+        <h3>Partie C — Identifier les traits</h3>
+        <p class="consigne-mini">Clique sur chaque ligne entourée en pointillé, puis choisis sa signification.</p>
+        <div class="anim-zone" id="ex1c"></div>
+        <div class="anim-controls"><button class="btn" id="ex1cReplay">↺ Recommencer la partie C</button></div>
+        <div id="ex1cFeedback" class="info-box"></div>
+      </div>
+
+      <div class="ex-result" id="ex1Result"></div>
+    </section>
+
+    <!-- ================= EXERCICE 2 ================= -->
+    <section class="page" id="page-ex2">
+      <h1 class="page-title">Exercice 2 — Lire et compléter un dessin technique</h1>
+      <div class="box consigne">Voici un <b>support d'axe</b>, une pièce de liaison classique.
+      Tu vas lire ses dimensions, replacer ses cotes et comprendre sa coupe. La partie D présente un dessin incomplet.
+      <b>Barème : A 6 points, B 6 points, C 4 points, D 4 points (20 points).</b> Valide les quatre parties ; tu peux modifier tes réponses et valider à nouveau. Le meilleur score de chaque partie est conservé. Les schémas à l’écran ne sont pas à mesurer à la règle.</div>
+      <div class="anim-zone" id="ex2piece"></div>
+
+      <div class="ex-part">
+        <h3>Partie A — Dimensions et échelles (6 points)</h3>
+        <div id="ex2a"></div>
+        <div class="anim-controls">
+          <button class="btn btn-primary" id="ex2aValidate">✔ Valider la partie A</button>
+        </div>
+        <div id="ex2aFeedback" class="info-box"></div>
+      </div>
+
+      <div class="ex-part">
+        <h3>Partie B — Cotation (6 points)</h3>
+        <p class="consigne-mini">Les 3 cotes sont dans le « parking » jaune. Fais glisser chaque cote sur son emplacement
+        pointillé, puis valide.</p>
+        <div class="anim-zone" id="ex2b"></div>
+        <div class="anim-controls">
+          <button class="btn btn-primary" id="ex2bValidate">✔ Valider la partie B</button>
+          <button class="btn" id="ex2bReplay">↺ Recommencer</button>
+        </div>
+        <div id="ex2bFeedback" class="info-box"></div>
+      </div>
+
+      <div class="ex-part">
+        <h3>Partie C — La coupe (4 points)</h3>
+        <div id="ex2c"></div>
+        <div class="anim-controls">
+          <button class="btn btn-primary" id="ex2cValidate">✔ Valider la partie C</button>
+        </div>
+        <div id="ex2cFeedback" class="info-box"></div>
+      </div>
+
+      <div class="ex-part">
+        <h3>Partie D — Dessin final (4 points)</h3>
+        <p class="consigne-mini">Observe le dessin incomplet et réponds aux quatre questions. Après validation, le dessin corrigé apparaît ; tu peux modifier tes réponses et valider à nouveau.</p>
+        <div id="ex2d"></div>
+        <div class="anim-controls">
+          <button class="btn btn-primary" id="ex2dValidate">✔ Valider la partie D</button>
+        </div>
+        <div id="ex2dFeedback" class="info-box"></div>
+      </div>
+
+      <div class="ex-result" id="ex2Result"></div>
+    </section>
+
+    <!-- ================= EXERCICE 3 ================= -->
+    <section class="page" id="page-ex3">
+      <h1 class="page-title">Exercice 3 — Le drone livreur de pizzas 🍕</h1>
+      <div class="box consigne">Une pizzeria livre ses pizzas par drone : les boîtes sont transportées dans un
+      <b>filet</b> accroché sous le drone, puis <b>larguées à destination</b>. Étudie les documents puis réponds
+      aux questions : tout est corrigé automatiquement.</div>
+
+      <div class="grid-2">
+        <div class="box def">
+          <h3>📄 Document 1 — Le cahier des charges</h3>
+          <p>Le cahier des charges liste les <b>fonctions (F)</b> que doit remplir l'objet et les <b>contraintes (C)</b>
+          à respecter. Chacune a des <b>critères</b> mesurables et des <b>niveaux</b> (les valeurs à atteindre).</p>
+          <table class="ttable small">
+            <tr><th>Ref</th><th>Fonction ou contrainte</th><th>Critère</th><th>Niveau</th></tr>
+            <tr><td><b>F1</b></td><td>Transporter les boîtes de pizzas dans un filet.</td><td>Masse</td><td>1 000 grammes</td></tr>
+            <tr><td><b>C1</b></td><td>Le filet contenant la pizza et sa boîte doit être libéré à destination.</td><td>Hauteur de largage</td><td>Entre 0 et 10 cm</td></tr>
+            <tr><td><b>C2</b></td><td>Le client doit être averti à la livraison.</td><td>Signal sonore<br>Distance d'audibilité</td><td>À 2 mètres de l'arrivée<br>20 mètres</td></tr>
+            <tr><td><b>C4</b></td><td>Le dispositif d'accrochage doit rester fermé et ne doit pas être alimenté en énergie pendant le vol.</td><td>Consommation électrique</td><td>Aucune énergie consommée en vol</td></tr>
+          </table>
+        </div>
+        <div class="box def">
+          <h3>📄 Document 2 — Le système de largage (blocs)</h3>
+          <div class="anim-zone" id="ex3dbb"></div>
+          <p style="margin-top:8px">Ce diagramme montre les blocs qui composent le <b>dispositif d'accrochage de pizza
+          pour un drone</b> et leurs relations : microcontrôleur, détecteur de distance, haut-parleur, servomoteur,
+          crochet à cliquet, batterie…</p>
+        </div>
+      </div>
+
+      <div class="ex-part">
+        <h3>Question 1 — À chaque fonction, son niveau (4 points)</h3>
+        <p class="consigne-mini">Choisis pour chaque référence le niveau qui lui correspond dans le cahier des charges.</p>
+        <div id="ex3q1"></div>
+        <div class="anim-controls"><button class="btn btn-primary" id="ex3q1Validate">✔ Valider</button></div>
+        <div id="ex3q1Feedback" class="info-box"></div>
+      </div>
+
+      <div class="ex-part">
+        <h3>Questions 2 et 3 — Ces solutions répondent-elles au cahier des charges ? (4 points)</h3>
+        <p class="consigne-mini">Voici deux solutions proposées par les élèves. Pour chacune, coche la ou les contraintes
+        qu'elle <b>ne respecte pas</b>. Pour la solution 2, on suppose que personne ne peut intervenir sur le crochet à destination. Si elle respecte tout, coche « Aucune ».</p>
+        <div class="grid-2">
+          <div class="anim-panel">
+            <div class="panel-title">Solution 1 — Le crochet actionné par le servomoteur</div>
+            <div class="anim-zone" id="ex3sol1"></div>
+            <div id="ex3q2"></div>
+            <div class="anim-controls"><button class="btn btn-primary" id="ex3q2Validate">✔ Valider</button></div>
+            <div id="ex3q2Feedback" class="info-box"></div>
+          </div>
+          <div class="anim-panel">
+            <div class="panel-title">Solution 2 — Le cliquet pivoté manuellement</div>
+            <div class="anim-zone" id="ex3sol2"></div>
+            <div id="ex3q3"></div>
+            <div class="anim-controls"><button class="btn btn-primary" id="ex3q3Validate">✔ Valider</button></div>
+            <div id="ex3q3Feedback" class="info-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex-part">
+        <h3>Question 4 — Le client averti (2 points)</h3>
+        <p class="consigne-mini">Pour respecter la contrainte C2, quel bloc du système de largage utilise-t-on,
+        et alimenté par quoi ?</p>
+        <div id="ex3q4"></div>
+        <div class="anim-controls"><button class="btn btn-primary" id="ex3q4Validate">✔ Valider</button></div>
+        <div id="ex3q4Feedback" class="info-box"></div>
+      </div>
+
+      <div class="ex-result" id="ex3Result"></div>
+    </section>
+
+    <!-- ================= EXERCICE 4 ================= -->
+    <section class="page" id="page-ex4">
+      <h1 class="page-title">Exercice 4 — Une bibliothèque de dessins pour concevoir un robot 🤖</h1>
+      <div class="box consigne">Pour représenter ce robot sur l'ordinateur (avec le logiciel SketchUp),
+      l'élève a importé d'une <b>bibliothèque d'éléments standards déjà dessinés</b> des pièces toutes faites
+      et les a assemblées au châssis. À toi de retrouver ce qu'il a utilisé !</div>
+
+      <div class="ex-part">
+        <h3>Question 1 — Quatre pièces de la bibliothèque utilisées dans le dessin (2 points)</h3>
+        <p class="consigne-mini">Observe le robot assemblé, puis clique sur les <b>4 pièces</b> de la bibliothèque
+        qui ont servi à le dessiner, dans le bon ordre : 1ᵉʳ clic = sélection, re-clic = désélection.</p>
+        <div class="anim-zone" id="ex4lib"></div>
+        <div class="anim-controls">
+          <button class="btn btn-primary" id="ex4q1Validate">✔ Valider</button>
+          <button class="btn" id="ex4q1Replay">↺ Recommencer</button>
+        </div>
+        <div id="ex4q1Feedback" class="info-box"></div>
+      </div>
+
+      <div class="ex-part">
+        <h3>Question 2 — La distance entre les deux engrenages (3 points)</h3>
+        <p class="consigne-mini">Le moteur entraîne la roue par deux engrenages : l'<b>engrenage moteur</b> de
+        diamètre 40 mm et l'<b>engrenage roue</b> de diamètre 20 mm. Pour que les dents s'engrènent,
+        les deux axes doivent être <b>exactement à la distance r₁ + r₂</b> (somme des rayons).</p>
+        <div class="anim-zone" id="ex4gears"></div>
+        <p class="consigne-mini">① Fais glisser l'engrenage roue (petit) avec la souris jusqu'à ce que les dents
+        s'engrènent parfaitement, puis clique « Vérifier le positionnement ».</p>
+        <div class="anim-controls"><button class="btn btn-primary" id="ex4gValidate">✔ Vérifier le positionnement</button></div>
+        <div id="ex4gFeedback" class="info-box"></div>
+        <p class="consigne-mini" style="margin-top:10px">② Quelle est, en millimètres, la distance entre l'axe du moteur
+        et l'axe de la roue ?</p>
+        <div id="ex4q2"></div>
+        <div class="anim-controls"><button class="btn btn-primary" id="ex4q2Validate">✔ Valider</button></div>
+        <div id="ex4q2Feedback" class="info-box"></div>
+      </div>
+
+      <div class="ex-result" id="ex4Result"></div>
+    </section>
+
+    <!-- ================= BILAN ================= -->
+    <section class="page" id="page-bilan">
+      <h1 class="page-title">🎓 Bilan des compétences</h1>
+      <div class="print-controls">
+        <label for="bilanNom">Nom et prénom (facultatif) :</label>
+        <input id="bilanNom" type="text" maxlength="100" autocomplete="name" placeholder="Nom et prénom">
+        <button class="btn btn-primary" id="printBilan" type="button">🖨 Imprimer / enregistrer en PDF</button>
+        <p>Dans la fenêtre d’impression, choisis « Enregistrer au format PDF » pour créer un fichier PDF.</p>
+      </div>
+      <div class="print-name" id="printName"></div>
+      <div id="bilanContent"></div>
+    </section>
+
+    </div>
+
+    <footer id="footer">
+      <div>Cours numérique de dessin technique · 4ᵉ · Technologie — fonctionne hors connexion · progression enregistrée sur cet appareil</div>
+    </footer>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
